@@ -1,0 +1,48 @@
+<effect>
+	<name>Depth Warp</name>
+	<author>Nomok</author>
+
+	<sampler>
+		<index>0</index>
+		<filter>linear</filter>
+	</sampler>
+
+	<parameter>
+		<name>Depth</name>
+		<variable>depth</variable>
+		<type>IMAGE</type>
+		<property>IMAGE</property>
+	</parameter>
+
+	<parameter>
+		<name>dist</name>
+		<code>dist</code>
+		<type>float</type>
+		<property>edit</property>
+		<value>0.1</value>
+	</parameter>
+
+	<parameter>
+		<name>mdist</name>
+		<code>mdist</code>
+		<type>float</type>
+		<property>edit</property>
+		<value>0.0</value>
+	</parameter>
+
+	<parameter>
+		<name>xPos</name>
+		<code>xPos</code>
+		<type>float</type>
+		<property>edit</property>
+		<value>1.0</value>
+	</parameter>
+
+	<parameter>
+		<name>yPos</name>
+		<code>yPos</code>
+		<type>float</type>
+		<property>edit</property>
+		<value>1.0</value>
+	</parameter>
+</effect>
