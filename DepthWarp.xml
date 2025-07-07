@@ -2,10 +2,11 @@
 	<name>Depth Warp</name>
 	<author>Nomok</author>
 
+	<BackgroundTexture>1</BackgroundTexture>
 	<sampler>
-		<index>0</index>
-		<filter>linear</filter>
-	</sampler>
+    	<index>1</index>
+    	<filter>linear</filter>
+  	</sampler>
 
 	<parameter>
 		<name>Depth</name>
@@ -23,14 +24,6 @@
 	</parameter>
 
 	<parameter>
-		<name>mdist</name>
-		<code>mdist</code>
-		<type>float</type>
-		<property>edit</property>
-		<value>0.0</value>
-	</parameter>
-
-	<parameter>
 		<name>xPos</name>
 		<code>xPos</code>
 		<type>float</type>
@@ -44,5 +37,14 @@
 		<type>float</type>
 		<property>edit</property>
 		<value>1.0</value>
+	</parameter>
+
+	<parameter>
+		<name>Overlay Mode</name>
+		<code>overlay</code>
+		<description>Toggles if the effect is used as an overlay</description>
+		<type>int</type>
+		<property>checkbox</property>
+		<value>0</value>
 	</parameter>
 </effect>
