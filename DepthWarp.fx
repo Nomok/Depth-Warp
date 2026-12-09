@@ -1,46 +1,27 @@
 sampler2D img: register(s0);
 sampler2D bg: register(s1);
-sampler2D depth;
+sampler2D depth: register(s2);
 
 float dist;
 float xPos;
 float yPos;
 bool overlay;
 
+// clickteam object size variables
+float fPixelWidth;
+float fPixelHeight;
+
 float4 ps_main(in float2 texCoord : TEXCOORD0) : COLOR0
 {
-    float d = tex2D(depth, texCoord).x;
-    float2 offset = float2(xPos, yPos);
+    float2 disp =  float2(xPos, yPos) * float2(fPixelWidth, fPixelHeight) * dist;
 
-    float2 disp = (offset-0.5) * (1.0 - d) * dist;
-    float2 warpedUV = texCoord + disp;
-
-    //clamp displacement
-    float maxDist = 0.2;
-    float dlen = length(disp);
-    if (dlen > maxDist)
-    {
-        disp = normalize(disp) * maxDist;
-    }
-
-    /*
-    //blur
-    float4 col = float4(0.0, 0.0, 0.0, 0.0);
-    int samples = 10;
-    for (int i = 0; i < samples; ++i)
-    {
-        float t = float(i) / float(samples - 1);
-        float2 sampleCol = clamp(texCoord + disp * t, 0.0, 1.0);
-        col += tex2D(img, sampleCol);
-    }
-    col /= float(samples);
-    */
+    float2 result = texCoord + disp * tex2D(depth, texCoord).x;
     
-    float4 output = tex2D(img, warpedUV);
+    float4 output = tex2D(img, result);
 
     if(overlay)
     {
-        output = tex2D(bg, warpedUV);
+        output = tex2D(bg, result);
     }
 
     return output;
