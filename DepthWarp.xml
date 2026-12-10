@@ -1,5 +1,6 @@
 <effect>
 	<name>Depth Warp</name>
+	<description>A shader that allows for 3D-like parallax using a depth map as a driver.</description>
 	<author>Nomok</author>
 
 	<BackgroundTexture>1</BackgroundTexture>
@@ -13,30 +14,33 @@
   	</sampler>
 
 	<parameter>
-		<name>Depth</name>
+		<name>Depth Map</name>
 		<variable>depth</variable>
+		<description>Depth Map input.</description>
 		<type>IMAGE</type>
 		<property>IMAGE</property>
 	</parameter>
 
 	<parameter>
-		<name>dist</name>
+		<name>Distance</name>
 		<code>dist</code>
+		<description>The maximum distance in pixels the warp effect can go.</description>
 		<type>float</type>
 		<property>edit</property>
 		<value>15.0</value>
 	</parameter>
 
 	<parameter>
-		<name>focus</name>
+		<name>Focus</name>
 		<code>focus</code>
+		<description>Color in the Depth Map that stays still.</description>
 		<type>float</type>
 		<property>edit</property>
 		<value>0.5</value>
 	</parameter>
 
 	<parameter>
-		<name>xPos</name>
+		<name>View X</name>
 		<code>xPos</code>
 		<type>float</type>
 		<property>edit</property>
@@ -44,7 +48,7 @@
 	</parameter>
 
 	<parameter>
-		<name>yPos</name>
+		<name>View Y</name>
 		<code>yPos</code>
 		<type>float</type>
 		<property>edit</property>
@@ -54,7 +58,7 @@
 	<parameter>
 		<name>Overlay Mode</name>
 		<code>overlay</code>
-		<description>Toggles if the effect is used as an overlay</description>
+		<description>Toggles if the effect is used as an overlay.</description>
 		<type>int</type>
 		<property>checkbox</property>
 		<value>0</value>
