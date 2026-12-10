@@ -7,6 +7,10 @@
     	<index>1</index>
     	<filter>linear</filter>
   	</sampler>
+	<sampler>
+    	<index>2</index>
+    	<filter>linear</filter>
+  	</sampler>
 
 	<parameter>
 		<name>Depth</name>
